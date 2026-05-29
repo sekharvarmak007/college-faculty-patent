@@ -1,0 +1,353 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Color palette derived from the NRI college building image ── */
+
+  /* Deep Forest Green — from the lush tree canopy surrounding the building */
+  --color-forest-900: #0D2416;
+  --color-forest-800: #122E1C;
+  --color-forest-700: #1A4228;
+  --color-forest-600: #1E5430;
+  --color-forest:     #246438;
+
+  /* Terracotta / Rust — from the warm wood-panel cladding on the building */
+  --color-terra-900:  #4A1A08;
+  --color-terra-800:  #6B2810;
+  --color-terra-700:  #8B3A16;
+  --color-terra:      #A84E20;
+  --color-terra-400:  #C8703A;
+  --color-terra-300:  #D9906A;
+  --color-terra-200:  #ECBFA0;
+
+  /* Charcoal / Steel — from the metal upper facade */
+  --color-steel-900:  #1A1D22;
+  --color-steel-800:  #24282F;
+  --color-steel-700:  #32373F;
+  --color-steel:      #42484F;
+  --color-steel-400:  #6B7280;
+
+  /* Sky / Mountain — background sky and hills */
+  --color-sky:        #B8C8D4;
+  --color-mountain:   #7A8E9A;
+
+  /* Cream / White — window frames, ground floor */
+  --color-cream:      #F2EDE8;
+  --color-sand:       #C4A882;
+
+  /* Primary / Accent */
+  --color-primary:        #1B2845;
+  --color-primary-light:  #253861;
+  --color-primary-dark:   #0F1E37;
+  --color-accent:         #A84E20;
+  --color-accent-hover:   #8B3A16;
+  --color-gold:           #E8B87A;
+
+  /* Neutral tones */
+  --color-gray-50:  #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Semantic */
+  --color-success:       #34c759;
+  --color-success-light: #d1fae5;
+  --color-warning:       #ff9f0a;
+  --color-warning-light: #fef3c7;
+  --color-error:         #ff3b30;
+  --color-error-light:   #fee2e2;
+
+  /* Surfaces */
+  --color-surface:    #ffffff;
+  --color-background: #F4F6F8;
+
+  /* Fonts */
+  --font-sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md:  0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg:  0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-xl:  0 20px 25px -5px rgb(0 0 0 / 0.10), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --shadow-glow: 0 0 30px rgba(168, 78, 32, 0.4);
+
+  /* Radius */
+  --radius-sm:   0.25rem;
+  --radius-md:   0.5rem;
+  --radius-lg:   0.75rem;
+  --radius-xl:   1rem;
+  --radius-2xl:  1.5rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════════════════ */
+@layer base {
+  html {
+    overscroll-behavior-y: none;
+    scroll-behavior: smooth;
+  }
+
+  html, body { @apply h-full; }
+
+  #root { @apply min-h-screen flex flex-col; }
+
+  body {
+    @apply text-gray-900 font-sans antialiased overflow-x-hidden;
+    background-color: #F4F6F8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 30, 55, 0.4);
+  }
+
+  ::selection {
+    background-color: rgba(168, 78, 32, 0.2);
+    color: #0F1E37;
+  }
+
+  button, a, [role="button"] { @apply cursor-pointer transition-all duration-200; }
+  button:active, a:active { @apply scale-[0.98]; }
+  button:disabled { @apply cursor-not-allowed opacity-60 active:scale-100; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #A84E20, #1A4228);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #A84E20; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS — The Motion Graphics Engine
+═══════════════════════════════════════════════════════════════ */
+
+/* Particle float */
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-120vh) translateX(30px) scale(0.3); opacity: 0; }
+}
+
+/* Slow parallax drift */
+@keyframes slowDrift {
+  0%   { transform: scale(1.08) translateY(0px); }
+  50%  { transform: scale(1.12) translateY(-20px); }
+  100% { transform: scale(1.08) translateY(0px); }
+}
+
+/* Shimmer sweep */
+@keyframes shimmerSweep {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(168,78,32,0.3), 0 0 40px rgba(168,78,32,0.1); }
+  50%       { box-shadow: 0 0 35px rgba(168,78,32,0.6), 0 0 70px rgba(168,78,32,0.2); }
+}
+
+/* Border chase (animated border) */
+@keyframes borderChase {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fade In Up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Fade In */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Shimmer loading */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+
+
+/* Number count up — handled via JS, CSS just enables it */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg font-medium text-sm gap-2;
+    @apply disabled:opacity-60 disabled:cursor-not-allowed touch-manipulation;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #A84E20 0%, #6B2810 100%);
+    @apply text-white;
+    box-shadow: 0 4px 15px rgba(168, 78, 32, 0.35);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #C8703A 0%, #8B3A16 100%);
+    box-shadow: 0 6px 25px rgba(168, 78, 32, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply bg-white text-gray-700 border border-gray-200 hover:bg-gray-50;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Glass Button ── */
+  .btn-glass {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    @apply text-white;
+    backdrop-filter: blur(8px);
+  }
+  .btn-glass:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.35);
+    transform: translateY(-1px);
+  }
+
+  /* ── Animated gradient border button ── */
+  .btn-chase {
+    position: relative;
+    padding: 2px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #A84E20, #1A4228, #E8B87A, #A84E20);
+    background-size: 300% 300%;
+    animation: borderChase 3s ease infinite;
+  }
+  .btn-chase > span {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 24px;
+    background: #0F1E37;
+    border-radius: 8px;
+    color: white; font-weight: 600; font-size: 0.875rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 overflow-hidden;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  /* ── Glass Card ── */
+  .glass-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 1rem;
+  }
+
+  /* ── Inputs ── */
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm;
+    @apply placeholder:text-gray-400;
+    transition: all 0.2s ease;
+  }
+  .input:focus {
+    outline: none;
+    border-color: #0F1E37;
+    box-shadow: 0 0 0 3px rgba(15, 30, 55, 0.12);
+  }
+
+  /* ── Badges ── */
+  .badge { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium; }
+  .badge-success { @apply bg-success-light text-green-700; }
+  .badge-warning { @apply bg-warning-light text-yellow-700; }
+  .badge-error   { @apply bg-error-light text-red-700; }
+
+  /* ── Particle Dot ── */
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  /* ── Shimmer text ── */
+  .shimmer-text {
+    background: linear-gradient(90deg, #E8B87A 0%, #ffffff 40%, #E8B87A 60%, #D9906A 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmerSweep 3s linear infinite;
+  }
+
+  /* ── Glow ring ── */
+  .glow-ring { animation: pulseGlow 2.5s ease-in-out infinite; }
+
+  /* ── Fade-in utility ── */
+  .fade-in { animation: fadeIn 300ms ease-in both; }
+  .fade-in-up { animation: fadeInUp 600ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .scale-in { animation: scaleIn 400ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+  /* ── Shimmer Loading ── */
+  .shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Hero BG image slow drift ── */
+  .hero-bg-image { animation: slowDrift 18s ease-in-out infinite; }
+
+
+
+  /* ── Scrollbar thin ── */
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-gray-200 rounded-full hover:bg-gray-300; }
+}
